@@ -1,3 +1,9 @@
+### 12.1.15
+* __All__: You are now able to customize your own layout breaks manually wherever you want, in the upgraded "Slot Edit Mode"!
+* __All__: New bag break preset that splits keys, ammo, etc from trade bags. "By Type" was renamed to "Normal vs. Others".
+* __All__: Made it clearer that locking item slots is incomptabile with "Blizzard Sorting".
+* __All__: Added sound design to "Slot Edit Mode" and "Flash Find".
+
 ### 12.1.14
 * __Forever__: Only characters in the current ruleset are now shown.
 * __All__: Added option to only show characters in your current faction (co-authored by _tolache_).

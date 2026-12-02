@@ -16,10 +16,10 @@ local FrameDefaults = {
 	color = {0, 0, 0, 0.5},
 	x = 0, y = 0,
 
-	bagBreak = Addon.IsModern and 1 or 0,
+	breaks = AsArray{0}, bagBreak = Addon.IsModern and 1 or 0,
 	breakSpace = 1.3, spacing = 2, itemScale = 1,
 
-	rules = {sidebar = AsArray({'all', 'tradegoods', 'consumable', 'armor', 'questitem', 'miscellaneous'})},
+	rules = {sidebar = AsArray{'all', 'tradegoods', 'consumable', 'armor', 'questitem', 'miscellaneous'}},
 	activeRules = {}, brokerObject = ADDON .. 'Launcher',
     skin = Addon.Skins.Default,
 }
@@ -27,7 +27,7 @@ local FrameDefaults = {
 Addon.Settings.ProfileDefaults = {
 	inventory = Addon:SetDefaults({
 		borderColor = {1, 1, 1, 1},
-		rules = {sidebar = AsArray({'all', 'normal', 'trade'})},
+		rules = {sidebar = AsArray{'all', 'normal', 'trade'}},
 		currency = true,
 		point = 'BOTTOMRIGHT',
 		x = -50, y = 100,
@@ -37,7 +37,7 @@ Addon.Settings.ProfileDefaults = {
 	bank = Addon:SetDefaults({
 		borderColor = {1, 1, 0, 1},
 		sidebar = Addon.IsRetail,
-		rules = Addon.IsRetail and {sidebar = AsArray({'all', 'player', 'account'})},
+		rules = Addon.IsRetail and {sidebar = AsArray{'all', 'player', 'account'}},
 		columns = Addon.IsRetail and 22 or 14,
 		deposit = true, currency = true,
 		point = 'LEFT',
