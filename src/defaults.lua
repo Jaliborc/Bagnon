@@ -16,7 +16,7 @@ local FrameDefaults = {
 	color = {0, 0, 0, 0.5},
 	x = 0, y = 0,
 
-	breaks = AsArray{0}, bagBreak = Addon.IsModern and 1 or 0,
+	breaks = AsArray{}, bagBreak = Addon.IsModern and 1 or 0,
 	breakSpace = 1.3, spacing = 2, itemScale = 1,
 
 	rules = {sidebar = AsArray{'all', 'tradegoods', 'consumable', 'armor', 'questitem', 'miscellaneous'}},

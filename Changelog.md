@@ -1,3 +1,7 @@
+### 12.1.16
+* __Retail__: Updated for Echoes of the Worldcore.
+* __All__: Fixed an issue upgrading settings from v12.1.14.
+
 ### 12.1.15
 * __All__: You are now able to customize your own layout breaks manually wherever you want, in the upgraded "Slot Edit Mode"!
 * __All__: New bag break preset that splits keys, ammo, etc from trade bags. "By Type" was renamed to "Normal vs. Others".
