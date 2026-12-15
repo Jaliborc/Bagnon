@@ -1,4 +1,4 @@
-![Preview](https://cdn.jsdelivr.net/gh/Jaliborc/Bagnon@web/watsup.jpg)
+![Preview](https://jaliborc.com/media/addons/large/bagnon/watsup.jpg)
 
 [![Install](https://img.shields.io/badge/install-curseforge-f16436)](https://www.curseforge.com/wow/addons/bagnon)
 [![Patreon](https://img.shields.io/badge/news-patreon-ff424d)](https://www.patreon.com/jaliborc)
