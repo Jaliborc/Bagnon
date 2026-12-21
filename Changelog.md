@@ -1,3 +1,7 @@
+### 12.1.19
+* __All__: Fixed an issue that could cause some fast item clicks to be lost.
+* __All__: Fixed an issue in which the very first item slot could randomly be hidden when changing bag visibility.
+
 ### 12.1.18
 * __All__: Some art assets had always been missing, due to a build system issue. Now all art is included as intended.
 
