@@ -17,9 +17,8 @@ function Frame:New(params)
 	tinsert(UISpecialFrames, f:GetName())
 	MergeTable(f, params)
 
-	f.rules, f.wait = {}, 0
+	f.rules, f.menu, f.wait = {}, {}, 0
 	f.profile = f:GetBaseProfile()
-	f.MenuButtons = {}
 	f.SearchBar = Addon.SearchBar(f)
 	f.Title = Addon.Title(f, f.Title)
 	f.CloseButton:SetScript('OnClick', function() Addon.Frames:Hide(f.id) end)
@@ -76,22 +75,30 @@ end
 --[[ Top Menu ]]--
 
 function Frame:PlaceMenuButtons()
-	for i, button in pairs(self.MenuButtons) do
-		button:Hide()
+	wipe(self.menu)
+	for _,call in ipairs(self.MenuButtons) do
+		local button = call(self)
+		if button then
+			tinsert(self.menu, button)
+		end
 	end
 
-	local buttons = { self:HasOfflineSelector() and self:GetWidget('OfflineSelector') }
-	tAppendAll(buttons, self:GetExtraButtons())
-	tinsert(buttons, self:HasSortButton() and self:GetWidget('SortButton'))
-	tinsert(buttons, self:HasSearchToggle() and self:GetWidget('SearchToggle'))
-	self.MenuButtons = tFilter(buttons, function(v) return v end, true)
+	if self:HasOfflineSelector() then
+		tinsert(self.menu, 1, self:GetWidget('OfflineSelector'))
+	end
+	if self:HasSortButton() then
+		tinsert(self.menu, self:GetWidget('SortButton'))
+	end
+	if self:HasSearchToggle() then
+		tinsert(self.menu, self:GetWidget('SearchToggle'))
+	end
 
-	for i, button in ipairs(self.MenuButtons) do
+	for i, button in ipairs(self.menu) do
 		button:SetPoint('TOPLEFT', self, 'TOPLEFT', i*24-16, -8)
 		button:Show()
 	end
 
-	return 24 * #self.MenuButtons, 20
+	return 24 * #self.menu, 20
 end
 
 function Frame:PlaceSearchBar()
@@ -99,8 +106,8 @@ function Frame:PlaceSearchBar()
 	self.SearchBar:SetPoint('RIGHT', self:HasOptionsToggle() and self.OptionsToggle or self.CloseButton, 'LEFT', -2, 0)
 	self.SearchBar:SetHeight(28)
 
-	if #self.MenuButtons > 0 then
-		self.SearchBar:SetPoint('LEFT', self.MenuButtons[#self.MenuButtons], 'RIGHT', 2, 0)
+	if #self.menu > 0 then
+		self.SearchBar:SetPoint('LEFT', self.menu[#self.menu], 'RIGHT', 2, 0)
 	else
 		self.SearchBar:SetPoint('TOPLEFT', self, 'TOPLEFT', 8, -8)
 	end
@@ -120,8 +127,8 @@ function Frame:PlaceTitle()
 	title:SetPoint('RIGHT', self:HasOptionsToggle() and self.OptionsToggle or self.CloseButton, 'LEFT', -4, 0)
 	title:SetHeight(20)
 
-	if #self.MenuButtons > 0 then
-		title:SetPoint('LEFT', self.MenuButtons[#self.MenuButtons], 'RIGHT', 4, 0)
+	if #self.menu > 0 then
+		title:SetPoint('LEFT', self.menu[#self.menu], 'RIGHT', 4, 0)
 		w = title:GetTextWidth() / 2 + 4
 	else
 		title:SetPoint('TOPLEFT', self, 'TOPLEFT', 8, -8)
@@ -153,7 +160,7 @@ end
 function Frame:PlaceItemGroup()
 	local group = self:GetWidget('ItemGroup', self.Bags)
 	local anchor = self:AreBagsShown() and self.BagGroup
-				or #self.MenuButtons > 0 and self.MenuButtons[1]
+				or #self.menu > 0 and self.menu[1]
 				or self.Title
 	local inset = anchor ~= self.BagGroup and self.inset or 0
 
@@ -164,8 +171,8 @@ end
 
 function Frame:PlaceBagGroup()
 	return self:PlaceWidget('BagGroup', self:AreBagsShown() and function(bags)
-		if #self.MenuButtons > 0 then
-			bags:SetPoint('TOPLEFT', self.MenuButtons[1], 'BOTTOMLEFT', self.inset, -4-self.inset)
+		if #self.menu > 0 then
+			bags:SetPoint('TOPLEFT', self.menu[1], 'BOTTOMLEFT', self.inset, -4-self.inset)
 		else
 			bags:SetPoint('TOPLEFT', self.Title, 'BOTTOMLEFT', self.inset, -4-self.inset)
 		end
