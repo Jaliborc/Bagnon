@@ -1,3 +1,7 @@
+### 12.1.20
+* __All__: Made it easier for plugins to add/alter menu buttons in frames (which now Bagnon Scrap2 does).
+* __All__: Reduced bank loading time by 28% or more.
+
 ### 12.1.19
 * __All__: Fixed an issue that could cause some fast item clicks to be lost.
 * __All__: Fixed an issue in which the very first item slot could randomly be hidden when changing bag visibility.
